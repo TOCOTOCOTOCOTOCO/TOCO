@@ -24,3 +24,7 @@ Nicht übernommen (falsch, weil die KI nur einen Screen sah): Farben weichen nic
 - Ohne Runde entfällt der Wandtext „TOCO“ (doppelt zum Logo); unter „LEG LOS.“ steht jetzt, was passiert: „Dein Ball zählt mit. Jeder Kontakt, jede Combo, jeder Rekord.“
 - „Ball verbinden“ ist deutlicher: oranger Rand und Punkt, solange kein Ball verbunden ist (Orange = Handlung).
 Nicht übernommen: Lime für Rekordzahlen auf den Modus-Karten (auf Orange kaum lesbar, Lime bleibt Live/Platz 1/neuer Rekord); Live-Zahl 100–140 px (ist bereits ~230 px); dritte Karte vollständig zeigen (Anschnitt ist der Wisch-Hinweis, mit Punkten und Ausblendung).
+
+## Nachtrag 3: vierte KI (wieder nur Erstnutzer-Startscreen)
+Übernommen: Hauptknopf heißt wie der Modus von „Heute dran“ („Sprint starten“) statt doppelter Wege; leere Rekorde zeigen „Noch offen“ statt Strich (wirkte wie Ladefehler); Zielbalken im Leerzustand mit sichtbarem Rand; „Heute dran:“ heller (#C9D3FF).
+Nicht übernommen: grüner Verbindungspunkt (keine Markenfarbe), Figur verschieben (ist nicht abgeschnitten), Wochen-Rauten (später prüfen).

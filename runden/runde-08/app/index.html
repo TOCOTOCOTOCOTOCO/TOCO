@@ -264,7 +264,8 @@ html{font-synthesis:none}
 .pill:not(.ok){border-color:rgba(255,91,31,.55)}.pill:not(.ok) i{background:var(--orange)}
 #home.fresh .hero{min-height:0}
 #home.fresh .recnum,#home.fresh .lbl,#home.fresh .sub2{display:none}
-#home.fresh .card .rec span{opacity:.45}
+.card .rec span.open{display:block;font-size:24px;opacity:.7;text-transform:uppercase;padding-top:22px}
+#home.fresh .bar{height:10px;box-shadow:inset 0 0 0 1px rgba(245,240,230,.3);background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
 </style>
 </head><body>
@@ -291,12 +292,12 @@ html{font-synthesis:none}
         <svg class="fig" id="homeFig" aria-hidden="true"></svg>
         <div class="stats">
           <div><div class="recnum" id="vRec">0</div><div class="lbl">Kontakte <span>· Freestyle-Rekord</span></div></div>
-          <div class="first-run"><b>Leg los.</b><p>Dein Ball zählt mit. Jeder Kontakt, jede Combo, jeder Rekord.</p><button class="cta press" data-go="free">Erste Runde starten</button></div>
+          <div class="first-run"><b>Leg los.</b><p>Dein Ball zählt mit. Jeder Kontakt, jede Combo, jeder Rekord.</p><button class="cta press" data-go="free" id="firstCta">Erste Runde starten</button></div>
           <div class="sub2"><div><b id="vCombo">0</b><span>Combo-Rekord</span></div><div><b id="vFly">0 cm</b><span>höchster Flug</span></div></div>
         </div>
       </div>
       <div class="goal rv" style="--i:2"><p id="goalTxt">Noch 200 Kontakte bis zum Tagesziel.</p><div class="bar"><i id="tBar"></i></div></div>
-      <button class="next press rv" style="--i:3" id="nextCard"><svg class="zz" aria-hidden="true" style="color:var(--paper)"><use href="#zz"/></svg><span><span class="h2" style="display:block"><span style="opacity:.65">Heute dran:</span> <span id="nxT">Sprint</span></span><span class="cap" id="nxS"></span></span><svg class="b" id="ballB" viewBox="-70 -70 140 140" aria-hidden="true"></svg></button>
+      <button class="next press rv" style="--i:3" id="nextCard"><svg class="zz" aria-hidden="true" style="color:var(--paper)"><use href="#zz"/></svg><span><span class="h2" style="display:block"><span style="color:#C9D3FF">Heute dran:</span> <span id="nxT">Sprint</span></span><span class="cap" id="nxS"></span></span><svg class="b" id="ballB" viewBox="-70 -70 140 140" aria-hidden="true"></svg></button>
       <div class="rv" style="--i:4">
         <div class="sechead"><span class="h2">Modi</span></div>
         <div class="cards">
@@ -439,8 +440,8 @@ function renderHome(){
   $('goalTxt').innerHTML=tc>=GOAL?`Tagesziel geschafft: <b>${tc}</b> Kontakte heute.`:tc?`Noch <b>${GOAL-tc}</b> Kontakte bis zum Tagesziel.`:`Heute noch kein Kontakt. Schaffst du <b>${GOAL}</b>?`;
   $('tBar').style.width='0';$('tBar').classList.toggle('full',tc>=GOAL);requestAnimationFrame(()=>requestAnimationFrame(()=>$('tBar').style.width=Math.min(100,tc/GOAL*100)+'%'));
   const nx=['sprint','combo','free'].sort((a,b)=>weekRuns(a)-weekRuns(b))[0],nr=store.rec[nx]||0;
-  $('nxT').textContent=MODES[nx].t;$('nxS').textContent=nr?`Rekord ${nr}. Schaffst du ${nr+1}?`:'Noch kein Rekord. Hol dir den ersten.';$('nextCard').dataset.go=nx;
-  ['free','sprint','combo'].forEach(m=>{const el=$('rec'+m[0].toUpperCase()+m.slice(1));store.rec[m]?countUp(el,store.rec[m]):el.textContent='–'});
+  $('nxT').textContent=MODES[nx].t;$('nxS').textContent=nr?`Rekord ${nr}. Schaffst du ${nr+1}?`:'Noch kein Rekord. Hol dir den ersten.';$('nextCard').dataset.go=nx;$('firstCta').dataset.go=nx;$('firstCta').textContent=MODES[nx].t+' starten';
+  ['free','sprint','combo'].forEach(m=>{const el=$('rec'+m[0].toUpperCase()+m.slice(1));store.rec[m]?(el.classList.remove('open'),countUp(el,store.rec[m])):(el.classList.add('open'),el.textContent='Noch offen')});
   document.querySelectorAll('.card[data-m]').forEach(c=>{const k=weekRuns(c.dataset.m);c.querySelector('.wk').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')});
   const days=['Mo','Di','Mi','Do','Fr','Sa','So'],w=[0,0,0,0,0,0,0],m=monday();for(const r of store.runs){const d=new Date(r.at);if(d>=m)w[(d.getDay()+6)%7]+=r.n}
   const mx=Math.max(1,...w),today=(new Date().getDay()+6)%7,sum=w.reduce((a,c)=>a+c,0);
