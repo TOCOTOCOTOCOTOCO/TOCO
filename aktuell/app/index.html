@@ -9,8 +9,8 @@
 /* Toco v3 – Review-Runde 1 umgesetzt (review/runde1). Schwarzer Grund, Marke statt Vorlage:
    Orange = Handlung, Kobalt = Fläche, Papier = Text, Lime NUR für Rekord / Live-Zahl / Platz 1. */
 :root{
-  --bg:#08090B; --surface:#141518; --surface2:#1C1E22;
-  --paper:#F5F0E6; --mute:rgba(245,240,230,.58); --faint:rgba(245,240,230,.12);
+  --bg:#08090B; --surface:#1E2126; --surface2:#262930;
+  --paper:#F5F0E6; --mute:rgba(245,240,230,.68); --faint:rgba(245,240,230,.16);
   --ink:#111111; --kobalt:#1B3FCF; --night:#0B1A4A; --orange:#FF5B1F; --lime:#D0FF00;
   --disp:"Archivo","Archivo Black","Arial Black",sans-serif;
   --body:"Inter",system-ui,-apple-system,sans-serif;
@@ -57,7 +57,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:18px;background:var(--orange);color:var(--ink);
   font:900 18px/1 var(--disp);font-stretch:108%;text-transform:uppercase;letter-spacing:.01em}
 .ghost{min-height:56px;border-radius:16px;border:1px solid rgba(245,240,230,.3);font:600 15px/1 var(--body);width:100%}
-.link{font:600 15px/1 var(--body);color:var(--mute);min-height:48px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint)}
+.link{padding:0;font:600 15px/1 var(--body);color:var(--mute);min-height:48px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint)}
 .dock{margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px);flex:none}
 
 /* Navigation: 4 gleiche Kreise, orange Scheibe gleitet */
@@ -83,15 +83,15 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 
 /* ---------- Start ---------- */
 .hero{position:relative;margin-inline:-20px;height:410px;overflow:hidden;flex:none}
-.wall{position:absolute;left:-30px;top:40px;pointer-events:none;font:900 150px/.8 var(--disp);font-stretch:112%;color:var(--kobalt);white-space:nowrap;letter-spacing:-.03em}
-.hero .fig{position:absolute;right:-70px;top:0;height:300px;width:auto}
+.wall{position:absolute;left:16px;top:70px;pointer-events:none;font:900 112px/.8 var(--disp);font-stretch:100%;color:var(--kobalt);white-space:nowrap;letter-spacing:-.03em}
+.hero .fig{position:absolute;right:8px;top:0;height:280px;width:auto}
 .hero .stats{position:absolute;z-index:2;left:20px;bottom:6px;display:flex;flex-direction:column;gap:14px}
 .recnum{font:900 120px/.8 var(--disp);font-stretch:104%;letter-spacing:-.04em}
 .recnum.new{color:var(--lime)}
 .hero .lbl{font:600 15px/1.2 var(--body);margin-top:8px}
 .hero .lbl span{color:rgba(245,240,230,.7);font-weight:500}
 .sub2{display:flex;gap:22px}
-.sub2 b{display:block;font:900 28px/1 var(--disp);font-stretch:104%}
+.sub2 b{display:block;font:900 20px/1 var(--disp);font-stretch:104%}
 .sub2 span{font:500 13px/1.3 var(--body);color:var(--mute)}
 
 .goal p{margin:0 0 10px;font:500 17px/1.35 var(--body)}
@@ -110,7 +110,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .cards{display:flex;gap:12px;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
-.card{position:relative;flex:none;width:58%;min-width:196px;height:220px;border-radius:24px;overflow:hidden;scroll-snap-align:start;text-align:left;
+.card{position:relative;flex:none;width:46%;min-width:170px;height:220px;border-radius:24px;overflow:hidden;scroll-snap-align:start;text-align:left;
   padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--kobalt);color:var(--paper)}
 .card[data-m="sprint"]{background:var(--orange);color:var(--ink)}
 .card[data-m="combo"]{background:var(--night)}
@@ -118,7 +118,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .card>*{position:relative}
 .card .h2{font-size:24px}
 .card .t{font:600 13px/1 var(--body);opacity:.75;margin-top:6px;display:block}
-.card .rec{font:900 56px/.85 var(--disp);font-stretch:104%;letter-spacing:-.03em}
+.card .rec{font:900 48px/.85 var(--disp);font-stretch:104%;letter-spacing:-.03em}
 .card .rec small{display:block;font:600 12px/1 var(--body);letter-spacing:0;opacity:.75;margin-top:8px}
 .card .wk{display:flex;gap:4px;margin-top:10px}.card .wk i{width:16px;height:4px;border-radius:2px;background:currentColor;opacity:.25}.card .wk i.f{opacity:1}
 
@@ -135,7 +135,8 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .hrow b{font:700 15px/1.2 var(--body)}
 .hrow .n{font:900 22px/1 var(--disp);text-align:right;grid-row:span 2;align-self:center}
 .hrow .n.rec{color:var(--lime)}
-.hrow .cap em{font-style:normal;color:var(--lime)}
+.hrow .cap em{font:700 10px/1 var(--body);font-style:normal;color:var(--ink);background:var(--lime);padding:3px 6px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em;margin-left:4px;vertical-align:1px}
+.hrow .n.rec{color:var(--paper)}
 .empty{border-radius:20px;padding:22px;background:var(--surface);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 
 /* ---------- Sheet ---------- */
@@ -185,7 +186,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .combo b.up{animation:hit .28s var(--spring)}
 .small{text-align:center;font:500 14px/1.4 var(--body);color:var(--mute);flex:none}
 .small b{color:var(--paper);font-weight:700}
-.tick{background:var(--orange);color:var(--ink);font:900 17px/1 var(--disp);font-stretch:110%;white-space:nowrap;overflow:hidden;margin:4px -30px 32px;padding:12px 0;transform:rotate(-4deg);flex:none;text-transform:uppercase}
+.tick{background:var(--orange);color:var(--ink);font:900 17px/1 var(--disp);font-stretch:110%;white-space:nowrap;overflow:hidden;margin:4px -30px 32px;padding:12px 20px;transform:rotate(-2deg);flex:none;text-transform:uppercase}
 .tick span{display:inline-block;animation:run 12s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
 #live .dock{align-items:stretch}
@@ -201,9 +202,10 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .big.rec{color:var(--lime)}
 .facts{display:flex;flex-direction:column}
 .facts div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid var(--faint);font:500 15px/1 var(--body);color:var(--mute)}
-.facts b{font:900 20px/1 var(--disp);color:var(--paper)}
+.facts b{font:900 17px/1 var(--disp);color:var(--paper)}
+.facts.dim div:last-child{opacity:.4}
 .fly .h2{font-size:17px;margin-bottom:16px}
-.fly svg{width:100%;height:96px;display:block;overflow:visible}
+.fly svg{width:100%;height:150px;display:block;overflow:visible}
 .fly .base{stroke:var(--faint);stroke-width:1}
 .fly .ln{fill:none;stroke:var(--paper);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fly .mx{fill:var(--orange)}
@@ -228,14 +230,18 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 
 /* ---------- Profil ---------- */
 .phead{position:relative;height:250px;margin:0 -20px;overflow:hidden}
-.phead .fig{position:absolute;right:-10px;top:6px;height:240px;width:auto;opacity:.6}
+.phead .fig{position:absolute;right:4px;top:6px;height:236px;width:auto;opacity:.92}
 .phead .pt{position:absolute;left:20px;bottom:10px}
 .phead .cap{display:block;margin-top:8px}
 .set{display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:18px;background:var(--surface)}
 .set .row{display:flex;justify-content:space-between;align-items:baseline}
 .set b{font:700 16px/1 var(--body)}
 .set .v{font:900 22px/1 var(--disp)}
-input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(245,240,230,.28) 0 6px,transparent 6px 10px)}
+input[type=range]::-moz-range-track{height:8px;background:repeating-linear-gradient(90deg,rgba(245,240,230,.28) 0 6px,transparent 6px 10px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;background:var(--orange);transform:rotate(45deg);border:3px solid var(--ink);box-shadow:0 0 0 2px var(--orange)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--orange);transform:rotate(45deg);border:3px solid var(--ink);border-radius:0}
 .danger{width:100%;min-height:52px;border-radius:16px;border:1px solid rgba(255,91,31,.5);color:var(--orange);font:600 15px/1 var(--body)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
@@ -260,7 +266,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px}
       <button class="pill press" id="pill"><i></i><span id="pillTxt">Ball verbinden</span></button></div>
     <div class="scroll">
       <div class="hero rv" style="--i:1">
-        <div class="wall" aria-hidden="true">TOCO TOCO</div>
+        <div class="wall" aria-hidden="true">TOCO</div>
         <svg class="fig" id="homeFig" aria-hidden="true"></svg>
         <div class="stats">
           <div><div class="recnum" id="vRec">0</div><div class="lbl">Kontakte <span>· Freestyle-Rekord</span></div></div>
@@ -321,7 +327,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px}
     </div>
     <div class="counter"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="rbg" cx="50" cy="50" r="46"/><circle class="rfg" id="ringFg" cx="50" cy="50" r="46" pathLength="264" stroke-dasharray="264" stroke-dashoffset="0" transform="rotate(-90 50 50)"/></svg><div id="liveNum" aria-live="polite">0</div><div class="k">Kontakte</div></div>
     <div class="pair"><div><b id="cCombo">0</b><span>Combo läuft</span></div><div><b id="cHeight">0 cm</b><span>höchster Flug</span></div></div>
-    <div class="small">Letzter Kick: <b id="cHit">–</b></div>
+    <div class="small">Letzter Kontakt: <b id="cHit">–</b></div>
     <div class="tick"><span id="tickTxt"></span></div>
     <div class="dock"><button class="ghost press" id="stopBtn">Runde beenden</button></div>
   </section>
@@ -331,10 +337,10 @@ input[type=range]{width:100%;accent-color:var(--orange);height:32px}
     <div class="top"><svg class="wm" viewBox="-4 -179 460 230" role="img" aria-label="Toco"><use href="#wmg" class="sh" transform="translate(10 10)"/><use href="#wmg" class="fg"/></svg></div>
     <span class="chip" id="chip"></span>
     <div class="scroll" style="gap:24px">
-      <div class="tick" id="recBand" hidden style="margin:0 -30px"><span>Neuer Rekord   ⚡   Neuer Rekord   ⚡   Neuer Rekord   ⚡   Neuer Rekord   ⚡   Neuer Rekord   ⚡   Neuer Rekord   ⚡   </span></div>
+      <div class="tick" id="recBand" hidden style="margin:0 -30px"><span>Neuer Rekord  ⟋⟍⟋  Neuer Rekord  ⟋⟍⟋  Neuer Rekord  ⟋⟍⟋  Neuer Rekord  ⟋⟍⟋  Neuer Rekord  ⟋⟍⟋  Neuer Rekord  ⟋⟍⟋  </span></div>
       <div class="rv" style="--i:1"><div class="big" id="resNum">0</div><div class="cap" id="resSub" style="margin-top:12px;font-size:15px"></div></div>
-      <div class="fly rv" style="--i:2" id="flyBox"><div class="sechead" style="margin-bottom:16px"><span class="h2" style="font-size:17px">Flughöhe pro Kontakt</span></div><svg id="flySvg" viewBox="0 0 320 96"></svg></div>
-      <div class="facts rv" style="--i:3"><div>Beste Combo<b id="rCombo">0</b></div><div>Höchster Flug<b id="rHeight">0</b></div><div>Kontakte pro Minute<b id="rRate">0</b></div></div>
+      <div class="fly rv" style="--i:2" id="flyBox"><div class="sechead" style="margin-bottom:16px"><span class="h2" style="font-size:17px">Flughöhe pro Kontakt</span></div><svg id="flySvg" viewBox="0 0 320 150"></svg></div>
+      <div class="facts rv" style="--i:3"><div>Beste Combo<b id="rCombo">0</b></div><div>Höchster Flug<b id="rHeight">0</b></div><div>Ø Flughöhe<b id="rRate">0</b></div></div>
     </div>
     <div class="dock rv" style="--i:4"><button class="cta press" id="againBtn">Nochmal</button><button class="link press" id="doneBtn">Fertig</button></div>
   </section>
@@ -419,7 +425,7 @@ function renderHome(){
   setTimeout(()=>$('week').querySelectorAll('i').forEach((el,i)=>el.style.height=Math.max(6,Math.round(w[i]/mx*100))+'%'),350);
   const runs=[...store.runs].sort((a,b)=>b.at-a.at).slice(0,5);
   $('hist').innerHTML=runs.length?runs.map(r=>{const isRec=r.n>=(store.rec[r.mode]||0),d=new Date(r.at);
-      return `<div class="hrow"><b>${MODES[r.mode].t}</b><span class="n ${isRec?'rec':''}">${r.n}</span><span class="cap">${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}, ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · Combo ${r.combo}${isRec?' · <em>Rekord</em>':''}</span></div>`}).join('')
+      return `<div class="hrow"><b>${MODES[r.mode].t}</b><span class="n ${isRec?'rec':''}">${r.n}</span><span class="cap">${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}, ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} · Combo ${r.combo}${isRec?' <em>Rekord</em>':''}</span></div>`}).join('')
     :'<div class="empty"><b>Noch keine Runden</b><span class="cap">Verbinde den Ball oder starte die Demo.</span></div>';
 }
 
@@ -492,7 +498,7 @@ function pop(){retrig($('cdNum'),'pop');try{navigator.vibrate&&navigator.vibrate
 const recFor=m=>store.rec[m]||0;
 function updateTick(){const r=S.run;if(!r)return;const rec=recFor(r.mode),left=rec-r.n;
   const txt=rec===0?'Dein erster Rekord':left>0?`Noch ${left} bis zum Rekord`:'Neuer Rekord';
-  if($('tickTxt').dataset.t!==txt){$('tickTxt').dataset.t=txt;$('tickTxt').textContent=(txt+'   ⚡   ').repeat(6)}}
+  if($('tickTxt').dataset.t!==txt){$('tickTxt').dataset.t=txt;$('tickTxt').textContent=(txt+'  ⟋⟍⟋  ').repeat(6)}}
 function loop(){const r=S.run;if(!r||r.paused)return;const el=(performance.now()-r.t0)/1000;
   if(r.dur){const left=Math.max(0,r.dur-el);$('ringT').textContent=Math.ceil(left);$('ringFg').style.strokeDashoffset=264*(1-left/r.dur);if(left<=0)return finish()}
   else{const idle=(performance.now()-S.lastHit)/1000;$('ringT').textContent=Math.max(0,Math.ceil(2-idle));$('ringFg').style.strokeDashoffset=264*Math.min(1,idle/2);if(idle>2&&r.n>0||idle>8)return finish()}
@@ -504,12 +510,12 @@ function finish(aborted){const r=S.run;if(!r)return;S.run=null;
   const chip=$('chip');chip.className='chip'+(isRec?' rec':aborted?' ab':'');chip.textContent=isRec?'Neuer Rekord':aborted?'Abgebrochen · nicht gewertet':'';chip.hidden=!isRec&&!aborted;
   $('resNum').classList.toggle('rec',isRec);$('recBand').hidden=!isRec;
   $('resSub').textContent=`Kontakte · ${MODES[r.mode].t}`+(isRec&&prev?` · alter Rekord ${prev}`:!isRec&&!aborted&&prev?` · Rekord ${prev}`:'');
-  $('rCombo').textContent=r.combo;$('rHeight').textContent=fmtH(r.height);$('rRate').textContent=Math.round(r.n/el*60);
+  $('rCombo').textContent=r.combo;$('rHeight').textContent=fmtH(r.height);$('rRate').textContent=r.fl.length?fmtH(r.fl.reduce((a,b)=>a+b,0)/r.fl.length):'–';document.querySelector('#result .facts').classList.toggle('dim',!!aborted);
   show('result');countUp($('resNum'),r.n);renderFly(r.fl);if(isRec)setTimeout(confetti,400);
   $('againBtn').onclick=()=>startRun(r.mode);
 }
 function renderFly(fl){const box=$('flyBox');if(fl.length<2){box.hidden=true;return}box.hidden=false;
-  const a=fl.slice(-24),W=320,H=96,top=26,mx=Math.max(.3,...a),im=a.indexOf(Math.max(...a));
+  const a=fl.slice(-24),W=320,H=150,top=30,mx=Math.max(.3,...a),im=a.indexOf(Math.max(...a));
   const X=i=>6+i*(W-12)/(a.length-1),Y=h=>H-4-(h/mx)*(H-4-top);
   const d='M'+a.map((h,i)=>X(i).toFixed(1)+' '+Y(h).toFixed(1)).join('L'),len=a.length*40;
   const txt=fmtH(a[im]),w=txt.length*6.6+14,px=Math.min(W-w,Math.max(0,X(im)-w/2));
@@ -525,7 +531,7 @@ function renderRanks(){const runs=store.runs.filter(r=>r.mode===rMode).sort((a,b
   if(!runs.length){$('rankList').innerHTML=`<div class="empty"><b>Noch keine Runde in ${MODES[rMode].t}</b><span class="cap">Spiel eine, dann steht sie hier.</span><button class="cta press" data-go="${rMode}">${MODES[rMode].t} starten</button></div>`;return}
   const f=runs[0];
   $('rankList').innerHTML=`<div class="first"><div><span class="r" style="text-transform:none;letter-spacing:0;font-size:15px">Dein bester Lauf</span><b>${f.n}</b></div><span class="cap">${d(f)}<br>Combo ${f.combo} · ${fmtH(f.h||0)}</span></div>`+
-    `<div class="list">${runs.slice(1).map((r,i)=>`<div class="item"><span class="p">${i+2}</span><span><b style="font:700 15px/1.2 var(--body)">${d(r)}</b><br><span class="cap">Combo ${r.combo} · ${fmtH(r.h||0)}</span></span><b>${r.n}</b></div>`).join('')}</div>`+
+    `<div class="list">${runs.slice(1).map((r,i)=>`<div class="item"><span class="p">${i+2}</span><span><span style="font:600 15px/1.2 var(--body)">Combo ${r.combo} · Flug ${fmtH(r.h||0)}</span><br><span class="cap">am ${d(r)}</span></span><b>${r.n}</b></div>`).join('')}</div>`+
     (runs.length<6?'<p class="hint">Spiel mehr Runden, dann wird die Liste länger.</p>':'')}
 
 /* ---------- Profil ---------- */
