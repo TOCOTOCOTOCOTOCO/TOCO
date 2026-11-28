@@ -18,3 +18,9 @@ Eine zweite KI hat nur den Startscreen ohne Daten gesehen. Berechtigter Punkt: N
 - Modus-Karten zeigen „–“ statt 0, Texte im Leerzustand lebendiger.
 - Fehler behoben: Der heutige Wochentag hatte einen ungewollten Rahmen.
 Nicht übernommen (falsch, weil die KI nur einen Screen sah): Farben weichen nicht vom Styleguide ab, die Rautenfigur ist vorhanden, die dritte Karte ist absichtlich angeschnitten.
+
+## Nachtrag 2: dritte KI (wieder nur Erstnutzer-Startscreen)
+Übernommen:
+- Ohne Runde entfällt der Wandtext „TOCO“ (doppelt zum Logo); unter „LEG LOS.“ steht jetzt, was passiert: „Dein Ball zählt mit. Jeder Kontakt, jede Combo, jeder Rekord.“
+- „Ball verbinden“ ist deutlicher: oranger Rand und Punkt, solange kein Ball verbunden ist (Orange = Handlung).
+Nicht übernommen: Lime für Rekordzahlen auf den Modus-Karten (auf Orange kaum lesbar, Lime bleibt Live/Platz 1/neuer Rekord); Live-Zahl 100–140 px (ist bereits ~230 px); dritte Karte vollständig zeigen (Anschnitt ist der Wisch-Hinweis, mit Punkten und Ausblendung).

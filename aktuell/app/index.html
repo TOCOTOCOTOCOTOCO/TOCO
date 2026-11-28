@@ -259,6 +259,10 @@ html{font-synthesis:none}
 .first-run{display:none}
 #home.fresh .first-run{display:flex;flex-direction:column;gap:20px;margin-top:8px}
 #home.fresh .first-run b{font:400 72px/.9 var(--disp);text-transform:uppercase;color:var(--paper)}
+#home.fresh .first-run p{margin:-8px 0 0;font:500 16px/1.4 var(--body);color:var(--mute);max-width:24ch}
+#home.fresh .wall{display:none}
+.pill:not(.ok){border-color:rgba(255,91,31,.55)}.pill:not(.ok) i{background:var(--orange)}
+#home.fresh .hero{min-height:0}
 #home.fresh .recnum,#home.fresh .lbl,#home.fresh .sub2{display:none}
 #home.fresh .card .rec span{opacity:.45}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
@@ -287,7 +291,7 @@ html{font-synthesis:none}
         <svg class="fig" id="homeFig" aria-hidden="true"></svg>
         <div class="stats">
           <div><div class="recnum" id="vRec">0</div><div class="lbl">Kontakte <span>· Freestyle-Rekord</span></div></div>
-          <div class="first-run"><b>Leg los.</b><button class="cta press" data-go="free">Erste Runde starten</button></div>
+          <div class="first-run"><b>Leg los.</b><p>Dein Ball zählt mit. Jeder Kontakt, jede Combo, jeder Rekord.</p><button class="cta press" data-go="free">Erste Runde starten</button></div>
           <div class="sub2"><div><b id="vCombo">0</b><span>Combo-Rekord</span></div><div><b id="vFly">0 cm</b><span>höchster Flug</span></div></div>
         </div>
       </div>
