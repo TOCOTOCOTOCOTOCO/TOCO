@@ -37,3 +37,6 @@ Dieses Repo dient einem Hin und Her: Eine KI baut die App, eine **andere** KI (M
 - Hintergrund bleibt schwarz.
 - Keine Messwerte, die der Ball nicht liefern kann (nur Kontakte, Combo, Flughöhe, Stoßstärke).
 - Screen 00 (Intro) und 05 (Countdown) sind Standbilder mitten in einer Animation; alle Daten sind Testdaten.
+
+## Wissen und Skills
+Bevor du bewertest oder baust: lies [`wissen/`](wissen/README.md) (Regeln moderner App-Gestaltung mit Nummern) und den Skill [`skills/toco-app-design/SKILL.md`](skills/toco-app-design/SKILL.md). Noten nach [`wissen/08-bewertung.md`](wissen/08-bewertung.md).
