@@ -11,3 +11,10 @@ Alle Top 5 umgesetzt.
 | Top 5 – Radien im 4er-Raster | G1 | `.src` 20 px, `.msg` 16 px, `.bar` 8 px |
 
 Weiter offen: Duotone-Foto (S9, braucht ein echtes Foto vom Gründer).
+
+## Nachtrag: Hinweis aus einer zweiten KI (Erstnutzer-Ansicht)
+Eine zweite KI hat nur den Startscreen ohne Daten gesehen. Berechtigter Punkt: Neue Nutzer sehen dort lauter Nullen. Umgesetzt (Screens `10_start_leer_*`):
+- Ohne Runde zeigt der Startscreen „LEG LOS.“ und einen orangen Knopf „Erste Runde starten“ statt 0 / 0 / 0 cm.
+- Modus-Karten zeigen „–“ statt 0, Texte im Leerzustand lebendiger.
+- Fehler behoben: Der heutige Wochentag hatte einen ungewollten Rahmen.
+Nicht übernommen (falsch, weil die KI nur einen Screen sah): Farben weichen nicht vom Styleguide ab, die Rautenfigur ist vorhanden, die dritte Karte ist absichtlich angeschnitten.
