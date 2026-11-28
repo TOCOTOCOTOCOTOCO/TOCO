@@ -1,4 +1,4 @@
-# Prompt für Mistral – Runde 06
+# Prompt für Mistral – Runde 07
 
 Du bist ein harter, erfahrener Art Director für Mobile-Apps. Ich brauche eine ehrliche, unabhängige Kritik, keine Höflichkeit.
 
@@ -12,6 +12,6 @@ Bitte beantworte genau diese Punkte:
 4. Was fehlt gegenüber den Vorlagen? Was machen APP_UI_1–4 besser, und wie ließe sich das auf Toco übertragen, ohne zu kopieren?
 5. Top 5 Änderungen, sortiert nach Wirkung. Jede so konkret, dass ein Entwickler sie direkt umsetzen kann (Farben als Hex, Größen in px, genaue Texte). Nur Gestaltung und Texte, keine neuen Funktionen und keine Messwerte, die der Ball nicht liefern kann.
 6. Ein Satz: Was ist das Stärkste an Toco, das auf keinen Fall verloren gehen darf?
-7. Erst ganz zum Schluss: Lies runden/runde-05/umgesetzt.md. Wurden deine Punkte aus Runde 05 sichtbar gelöst? Was ist schlechter geworden? Und sind die Gründe für das Nicht-Umgesetzte stichhaltig?
+7. Erst ganz zum Schluss: Lies runden/runde-06/umgesetzt.md. Wurden deine Punkte aus Runde 06 sichtbar gelöst? Was ist schlechter geworden? Und sind die Gründe für das Nicht-Umgesetzte stichhaltig?
 
-Lege deine Antwort wieder als runden/runde-06/mistral-feedback.md per Pull Request ab. Antworte auf Deutsch.
+Lege deine Antwort wieder als runden/runde-07/mistral-feedback.md per Pull Request ab. Antworte auf Deutsch.

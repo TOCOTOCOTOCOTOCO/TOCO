@@ -13,7 +13,7 @@ Dieses Repo dient einem Hin und Her: Eine KI baut die App, eine **andere** KI (M
 | `Marken-Styleguide.md` | Farben, Schrift, Bildsprache, Ton der Marke |
 | `PROMPT.md` | Der Prompt für die aktuelle Runde |
 
-**Aktuelle Runde: 06** (Vorrunde: `runden/runde-05/` mit Mistral-Feedback und `umgesetzt.md`)
+**Aktuelle Runde: 07** (Vorrunde: `runden/runde-06/` mit Mistral-Feedback und `umgesetzt.md`)
 
 ## Direkte Bild-Links (aktueller Stand)
 - [00_intro](https://raw.githubusercontent.com/TOCOTOCOTOCOTOCO/TOCO/main/aktuell/screens/00_intro.png)

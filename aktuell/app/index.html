@@ -9,7 +9,7 @@
 /* Toco v3 – Review-Runde 1 umgesetzt (review/runde1). Schwarzer Grund, Marke statt Vorlage:
    Orange = Handlung, Kobalt = Fläche, Papier = Text, Lime NUR für Rekord / Live-Zahl / Platz 1. */
 :root{
-  --bg:#08090B; --surface:#1E2126; --surface2:#262930;
+  --bg:#08090B; --surface:#262A31; --surface2:#31363F;
   --paper:#F5F0E6; --mute:rgba(245,240,230,.68); --faint:rgba(245,240,230,.16);
   --ink:#111111; --kobalt:#1B3FCF; --night:#0B1A4A; --orange:#FF5B1F; --lime:#D0FF00;
   --disp:"Anton","Archivo Black","Impact",sans-serif;
@@ -75,14 +75,14 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 
 /* ---------- Intro ---------- */
 #intro{justify-content:flex-end;align-items:center;gap:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
-#introCanvas{position:absolute;left:50%;top:4%;height:78%;aspect-ratio:629/963;translate:-50% 0}
+#introCanvas{position:absolute;left:50%;top:10%;height:70%;aspect-ratio:629/963;translate:-50% 0}
 #intro .wm{position:absolute;top:calc(env(safe-area-inset-top,0px) + 24px);left:50%;translate:-50% 0;width:150px}
-#intro .tag{font:600 15px/1 var(--body);color:var(--mute);opacity:0;transition:opacity .4s .35s;position:relative}
+#intro .tag{font:600 18px/1 var(--body);color:var(--paper);opacity:.9;transition:opacity .4s .35s;position:relative}
 #intro.done .tag{opacity:1}
 
 /* ---------- Start ---------- */
 .hero{position:relative;margin-inline:-20px;height:410px;overflow:hidden;flex:none}
-.wall{position:absolute;z-index:1;left:16px;top:56px;pointer-events:none;font:900 150px/.8 var(--disp);mix-blend-mode:normal;color:var(--kobalt);white-space:nowrap;letter-spacing:-.03em}
+.wall{position:absolute;z-index:1;left:16px;top:56px;pointer-events:none;font:900 132px/.8 var(--disp);top:70px;color:var(--kobalt);white-space:nowrap;letter-spacing:-.03em}
 .hero .fig{position:absolute;right:8px;top:0;height:280px;width:auto}
 .hero .stats{position:absolute;z-index:2;left:20px;bottom:6px;display:flex;flex-direction:column;gap:14px}
 .recnum{font:900 120px/.8 var(--disp);font-stretch:104%;letter-spacing:-.04em}
@@ -251,7 +251,10 @@ html{font-synthesis:none}
 .h2,.hl,.recnum,.big,.sub2 b,.pair b,.combo b,.secs b,.first b,.item b,.item .p,.hrow .n,.facts b,.card .rec,#liveNum,#cdNum,.cta,.tick,.wall,.set .v{font-weight:400!important;letter-spacing:0!important}
 .h2{font-size:26px;text-transform:uppercase}.hl{font-size:52px;text-transform:uppercase}
 .recnum{font-size:132px!important}.big{font-size:min(42vw,170px)!important}#liveNum{font-size:min(54vw,230px)!important}#cdNum{font-size:min(78vw,300px)!important}
-.card .h2{font-size:28px}.card .rec{font-size:58px}.first b{font-size:110px}.sub2 b{font-size:24px}.pair b{font-size:46px}.facts b{font-size:20px}
+.card .h2{font-size:28px}.card .rec{font-size:58px}.first b{font-size:110px}.sub2 b{font-size:18px;color:var(--mute)}.pair b{font-size:46px}.facts b{font-size:20px}
+.card,.week,.set,.hint,.empty,.src,.msg,.sheet,.today{border:1px solid rgba(245,240,230,.08)}
+#count .wm{position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:50%;translate:-50% 0;width:110px}
+.cards{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
 </style>
 </head><body>
@@ -321,13 +324,13 @@ html{font-synthesis:none}
         <span class="row cap"><span>zählt weniger</span><span>zählt mehr</span></span>
         <span class="cap">Zählt der Ball Schritte oder Wackler mit? Regler nach links.</span></label></div>
       <div class="msg rv" style="--i:3" id="bleHint">iPhone: Ball nur über die App Bluefy verbinden.</div>
-      <button class="link press rv" style="--i:4;align-self:flex-start;color:rgba(245,240,230,.5)" id="resetBtn">Alle Rekorde löschen</button>
+      <button class="danger press rv" style="--i:4" id="resetBtn">Alle Rekorde löschen</button>
       <div class="msg" id="resetMsg"></div>
     </div>
     <nav class="tabs" aria-label="Hauptnavigation"></nav>
   </section>
 
-  <section class="screen" id="count" aria-label="Countdown" data-c="3"><div id="cdNum">3</div><div id="cdLbl">Freestyle</div><div class="cdDots" id="cdDots"><i></i><i></i><i></i></div></section>
+  <section class="screen" id="count" aria-label="Countdown" data-c="3"><svg class="wm" viewBox="-4 -179 460 230" aria-hidden="true"><use href="#wmg" style="fill:rgba(0,0,0,.35)" transform="translate(10 10)"/><use href="#wmg" style="fill:currentColor"/></svg><div id="cdNum">3</div><div id="cdLbl">Freestyle</div><div class="cdDots" id="cdDots"><i></i><i></i><i></i></div></section>
 
   <section class="screen" id="live" aria-label="Laufende Runde">
     <div class="livehead">
